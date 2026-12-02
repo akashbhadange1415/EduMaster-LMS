@@ -49,11 +49,17 @@
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--em-card-accent, var(--em-primary));
-  transition: color 0.2s ease;
+  opacity: 0.82;
+  transition: opacity 0.2s ease, color 0.2s ease;
 }
 
 .em-feature-arrow {
   transition: transform 0.2s ease;
+}
+
+.em-feature-card:hover .em-feature-learn-more,
+.em-feature-card:focus-visible .em-feature-learn-more {
+  opacity: 1;
 }
 
 .em-feature-card:hover .em-feature-arrow,

@@ -41,12 +41,9 @@ body {
   flex-direction: column;
 }
 
-[id] {
+section[id],
+footer[id] {
   scroll-margin-top: 76px;
-}
-
-.min-w-0 {
-  min-width: 0 !important;
 }
 
 .section-padding {

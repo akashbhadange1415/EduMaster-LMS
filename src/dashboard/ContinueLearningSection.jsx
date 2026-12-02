@@ -1,6 +1,5 @@
 import { FaBookOpen, FaClock, FaPlay } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
-import { getCourseLessons } from '../data/coursesData';
 import { useLearning } from '../hooks/useLearning';
 
 function formatRelativeAccess(isoDate) {
@@ -19,7 +18,7 @@ function formatRelativeAccess(isoDate) {
  * Displays recently accessed enrolled courses from LearningContext.
  */
 function ContinueLearningSection() {
-  const { enrolledCourses, getInitialLessonId } = useLearning();
+  const { enrolledCourses } = useLearning();
 
   const recentCourses = [...enrolledCourses]
     .sort(
@@ -48,15 +47,8 @@ function ContinueLearningSection() {
       {recentCourses.length > 0 ? (
         <div className="row row-cols-1 row-cols-md-3 g-3">
           {recentCourses.map(({ course, lastAccessedAt, enrolledAt, progressPercent }) => {
-            const lessons = getCourseLessons(course);
-            const activeLessonId = getInitialLessonId(course.id);
-            const activeLesson = lessons.find((item) => item.lessonId === activeLessonId);
-            const currentModuleLabel =
-              progressPercent === 100
-                ? 'Course Completed — Review Anytime'
-                : activeLesson?.sectionTitle ||
-                  course.curriculum?.[0]?.sectionTitle ||
-                  'Course Introduction';
+            const firstSection =
+              course.curriculum?.[0]?.sectionTitle || 'Course Introduction';
 
             return (
               <div className="col" key={course.id}>
@@ -76,7 +68,7 @@ function ContinueLearningSection() {
                     <h3 className="h6 fw-bold text-dark mb-1 em-dash-clamp-2">
                       {course.title}
                     </h3>
-                    <p className="text-muted small mb-3">{currentModuleLabel}</p>
+                    <p className="text-muted small mb-3">{firstSection}</p>
 
                     <div className="mt-auto">
                       <div className="d-flex justify-content-between small mb-1">

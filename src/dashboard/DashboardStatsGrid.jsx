@@ -6,7 +6,6 @@ import {
   FaClock,
   FaTrophy,
 } from 'react-icons/fa';
-import { getCourseLessons, parseDurationToSeconds } from '../data/coursesData';
 import { useLearning } from '../hooks/useLearning';
 import { dashboardStatsData } from './dashboardData';
 
@@ -20,13 +19,13 @@ const STAT_ICONS = {
 };
 
 /**
- * Displays live student overview statistics cards computed from LearningContext.
+ * Displays student overview statistics cards combining LearningContext enrollments,
+ * quiz metrics, and clearly labelled demo estimates for upcoming modules.
  */
 function DashboardStatsGrid() {
   const {
     enrolledCourses,
     certificates,
-    allQuizAttempts,
     quizzesAttemptedCount,
     quizzesPassedCount,
   } = useLearning();
@@ -36,24 +35,6 @@ function DashboardStatsGrid() {
     (item) => item.progressPercent === 100
   ).length;
   const certificatesCount = certificates.length;
-
-  let completedLessonsTotal = 0;
-  let lessonSecondsTotal = 0;
-  enrolledCourses.forEach((entry) => {
-    const completedIds = new Set(entry.completedLessons || []);
-    completedLessonsTotal += completedIds.size;
-    getCourseLessons(entry.course).forEach((lesson) => {
-      if (completedIds.has(lesson.lessonId)) {
-        lessonSecondsTotal += parseDurationToSeconds(lesson.duration);
-      }
-    });
-  });
-
-  const quizSecondsTotal = allQuizAttempts.reduce(
-    (sum, attempt) => sum + (Number(attempt.timeTakenSeconds) || 0),
-    0
-  );
-  const totalLearningHours = ((lessonSecondsTotal + quizSecondsTotal) / 3600).toFixed(1);
 
   const baseStats = dashboardStatsData.map((stat) => {
     if (stat.id === 'enrolled-courses') {
@@ -79,11 +60,7 @@ function DashboardStatsGrid() {
     if (stat.id === 'learning-hours') {
       return {
         ...stat,
-        value: `${totalLearningHours}h`,
-        description:
-          completedLessonsTotal + allQuizAttempts.length > 0
-            ? `${completedLessonsTotal} ${completedLessonsTotal === 1 ? 'lesson' : 'lessons'} & ${allQuizAttempts.length} quiz ${allQuizAttempts.length === 1 ? 'attempt' : 'attempts'}`
-            : 'Complete lessons or quizzes to log time',
+        description: 'Demo estimate (study hours)',
       };
     }
     if (stat.id === 'certificates-earned') {

@@ -677,21 +677,13 @@ export function LearningProvider({ children }) {
         message: 'Learning reminders are currently disabled in Notification Settings.',
       };
     }
-    const cadence = userRecord.learningPreferences?.learningReminder || 'daily';
-    if (cadence === 'off') {
-      return {
-        success: false,
-        message: 'Learning reminder cadence is set to Off in Learning Preferences.',
-      };
-    }
 
-    const cadenceLabel = cadence === 'weekly' ? 'Weekly' : 'Daily';
     persistUserRecord((current) => ({
       ...current,
       notifications: [
         buildNotification({
           type: 'reminder',
-          title: `${cadenceLabel} Learning Reminder`,
+          title: 'Daily Learning Reminder',
           message:
             'Keep your streak going — review your next lesson or quiz in My Courses.',
         }),

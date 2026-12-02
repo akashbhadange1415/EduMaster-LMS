@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   FaCamera,
+  FaCheckCircle,
   FaEnvelope,
   FaExclamationCircle,
   FaPhoneAlt,
@@ -9,7 +10,7 @@ import {
   FaTrashAlt,
   FaUser,
 } from 'react-icons/fa';
-import { validateFullName, validatePhoneNumber } from '../utils/authValidation';
+import { validatePhoneNumber } from '../utils/authValidation';
 import './ProfileForm.css';
 
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
@@ -32,9 +33,7 @@ function ProfileForm({ user, onSave, onCancel }) {
   const [formError, setFormError] = useState('');
 
   const handleImageSelect = (event) => {
-    const input = event.target;
-    const file = input.files?.[0];
-    input.value = '';
+    const file = event.target.files?.[0];
     if (!file) return;
 
     if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
@@ -74,9 +73,8 @@ function ProfileForm({ user, onSave, onCancel }) {
     setFormError('');
 
     const nextErrors = {};
-    const nameError = validateFullName(fullName);
-    if (nameError) {
-      nextErrors.fullName = nameError;
+    if (!fullName.trim()) {
+      nextErrors.fullName = 'Full name is required.';
     }
 
     const phoneError = validatePhoneNumber(phone);
@@ -149,13 +147,13 @@ function ProfileForm({ user, onSave, onCancel }) {
               Optional JPEG, PNG, or WebP image (max 300 KB). Stored locally in your browser.
             </p>
             <div className="d-flex flex-wrap gap-2">
-              <label className="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1 fw-semibold mb-0 em-profile-upload-label">
+              <label className="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1 fw-semibold mb-0">
                 <FaCamera size={12} aria-hidden="true" />
                 <span>Upload Photo</span>
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
-                  className="visually-hidden"
+                  className="d-none"
                   onChange={handleImageSelect}
                 />
               </label>
@@ -164,10 +162,7 @@ function ProfileForm({ user, onSave, onCancel }) {
                 <button
                   type="button"
                   className="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1"
-                  onClick={() => {
-                    setAvatarUrl('');
-                    setErrors((prev) => ({ ...prev, avatar: '' }));
-                  }}
+                  onClick={() => setAvatarUrl('')}
                 >
                   <FaTrashAlt size={11} aria-hidden="true" />
                   <span>Remove</span>
@@ -193,8 +188,6 @@ function ProfileForm({ user, onSave, onCancel }) {
                 id="profileFullName"
                 type="text"
                 className={`form-control ${errors.fullName ? 'is-invalid' : ''}`}
-                aria-invalid={Boolean(errors.fullName)}
-                aria-describedby={errors.fullName ? 'profileFullNameError' : undefined}
                 value={fullName}
                 onChange={(e) => {
                   setFullName(e.target.value);
@@ -203,7 +196,7 @@ function ProfileForm({ user, onSave, onCancel }) {
               />
             </div>
             {errors.fullName && (
-              <div id="profileFullNameError" className="text-danger small mt-1">{errors.fullName}</div>
+              <div className="text-danger small mt-1">{errors.fullName}</div>
             )}
           </div>
 
@@ -219,8 +212,6 @@ function ProfileForm({ user, onSave, onCancel }) {
                 id="profilePhone"
                 type="tel"
                 className={`form-control ${errors.phone ? 'is-invalid' : ''}`}
-                aria-invalid={Boolean(errors.phone)}
-                aria-describedby={errors.phone ? 'profilePhoneError' : undefined}
                 placeholder="10-digit phone number"
                 value={phone}
                 onChange={(e) => {
@@ -230,7 +221,7 @@ function ProfileForm({ user, onSave, onCancel }) {
               />
             </div>
             {errors.phone && (
-              <div id="profilePhoneError" className="text-danger small mt-1">{errors.phone}</div>
+              <div className="text-danger small mt-1">{errors.phone}</div>
             )}
           </div>
 
@@ -271,6 +262,7 @@ function ProfileForm({ user, onSave, onCancel }) {
             className="btn btn-outline-secondary d-inline-flex align-items-center gap-2 fw-semibold"
             onClick={onCancel}
           >
+            <FaCheckCircle size={13} className="d-none" aria-hidden="true" />
             <span>Cancel</span>
           </button>
         </div>

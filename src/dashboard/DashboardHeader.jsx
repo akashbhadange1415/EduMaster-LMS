@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import {
   FaAward,
   FaBars,
@@ -15,14 +15,12 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { useLearning } from '../hooks/useLearning';
 
-function getFormattedCurrentDate() {
-  return new Date().toLocaleDateString('en-US', {
-    weekday: 'long',
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  });
-}
+const FORMATTED_CURRENT_DATE = new Date().toLocaleDateString('en-US', {
+  weekday: 'long',
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+});
 
 function getInitials(name) {
   const parts = (name || 'Student').trim().split(/\s+/);
@@ -76,39 +74,9 @@ function DashboardHeader({ studentName, studentEmail, onOpenSidebar }) {
 
   const [showNotifications, setShowNotifications] = useState(false);
   const [notifFeedback, setNotifFeedback] = useState('');
-  const notificationContainerRef = useRef(null);
   const displayName = currentUser?.fullName || studentName || 'Student';
   const displayEmail = currentUser?.email || studentEmail || '';
   const avatarUrl = currentUser?.avatarUrl || '';
-  const currentDateLabel = getFormattedCurrentDate();
-
-  useEffect(() => {
-    if (!showNotifications) return undefined;
-
-    const handlePointerDown = (event) => {
-      if (
-        notificationContainerRef.current &&
-        !notificationContainerRef.current.contains(event.target)
-      ) {
-        setShowNotifications(false);
-        setNotifFeedback('');
-      }
-    };
-
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        setShowNotifications(false);
-        setNotifFeedback('');
-      }
-    };
-
-    document.addEventListener('mousedown', handlePointerDown);
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('mousedown', handlePointerDown);
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [showNotifications]);
 
   const getDefaultRouteForType = (type) => {
     switch (type) {
@@ -162,14 +130,11 @@ function DashboardHeader({ studentName, studentEmail, onOpenSidebar }) {
             <h1 className="h5 fw-bold text-dark mb-0 text-truncate">
               Welcome back, {displayName}
             </h1>
-            <small className="text-muted d-none d-sm-inline">{currentDateLabel}</small>
+            <small className="text-muted d-none d-sm-inline">{FORMATTED_CURRENT_DATE}</small>
           </div>
         </div>
 
-        <div
-          ref={notificationContainerRef}
-          className="d-flex align-items-center gap-2 gap-sm-3 position-relative"
-        >
+        <div className="d-flex align-items-center gap-2 gap-sm-3 position-relative">
           <Link
             to="/dashboard/settings"
             className="btn em-dash-bell-btn"
@@ -184,10 +149,7 @@ function DashboardHeader({ studentName, studentEmail, onOpenSidebar }) {
             className="btn em-dash-bell-btn position-relative"
             aria-label={`Notifications (${unreadNotificationsCount} unread)`}
             aria-expanded={showNotifications}
-            onClick={() => {
-              setNotifFeedback('');
-              setShowNotifications((prev) => !prev);
-            }}
+            onClick={() => setShowNotifications((prev) => !prev)}
           >
             <FaBell size={16} aria-hidden="true" />
             {unreadNotificationsCount > 0 && (
@@ -250,7 +212,7 @@ function DashboardHeader({ studentName, studentEmail, onOpenSidebar }) {
                               className="btn btn-link p-0 text-start text-decoration-none w-100"
                               onClick={() => handleNotificationItemClick(item)}
                             >
-                              <span className="d-flex justify-content-between align-items-center gap-2">
+                              <div className="d-flex justify-content-between align-items-center gap-2">
                                 <span className="small fw-semibold text-dark text-truncate">
                                   {item.title}
                                 </span>
@@ -260,8 +222,8 @@ function DashboardHeader({ studentName, studentEmail, onOpenSidebar }) {
                                     title="Unread"
                                   />
                                 )}
-                              </span>
-                              <span className="d-block small text-secondary">{item.message}</span>
+                              </div>
+                              <div className="small text-secondary">{item.message}</div>
                             </button>
                             <div className="d-flex justify-content-between align-items-center mt-1">
                               <small className="text-muted">
@@ -334,7 +296,7 @@ function DashboardHeader({ studentName, studentEmail, onOpenSidebar }) {
             title="View and edit student profile"
           >
             {avatarUrl ? (
-              <img src={avatarUrl} alt="" aria-hidden="true" className="em-dash-avatar-img" />
+              <img src={avatarUrl} alt={displayName} className="em-dash-avatar-img" />
             ) : (
               <span className="em-dash-avatar" aria-hidden="true">
                 {getInitials(displayName)}

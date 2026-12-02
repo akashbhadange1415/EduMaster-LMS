@@ -75,10 +75,6 @@ function Navbar({ searchQuery, onSearchChange }) {
   };
 
   useEffect(() => {
-    setIsMenuOpen(false);
-  }, [location.pathname, location.search, location.hash]);
-
-  useEffect(() => {
     if (!isMenuOpen) return undefined;
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
@@ -125,9 +121,7 @@ function Navbar({ searchQuery, onSearchChange }) {
                   to="/"
                   end
                   className={({ isActive }) =>
-                    `nav-link em-nav-link ${
-                      isActive && location.hash !== '#about' ? 'em-nav-link-active' : ''
-                    }`
+                    `nav-link em-nav-link ${isActive && !location.hash ? 'em-nav-link-active' : ''}`
                   }
                   onClick={handleHomeClick}
                 >
@@ -151,11 +145,7 @@ function Navbar({ searchQuery, onSearchChange }) {
 
               <li className="nav-item">
                 <Link
-                  to={
-                    location.pathname === '/courses'
-                      ? `/courses${location.search}#course-categories`
-                      : '/courses#course-categories'
-                  }
+                  to="/courses#course-categories"
                   className={`nav-link em-nav-link ${
                     isCategoriesHashActive ? 'em-nav-link-active' : ''
                   }`}
@@ -245,8 +235,7 @@ function Navbar({ searchQuery, onSearchChange }) {
                   {currentUser.avatarUrl ? (
                     <img
                       src={currentUser.avatarUrl}
-                      alt=""
-                      aria-hidden="true"
+                      alt={currentUser.fullName}
                       className="em-navbar-avatar flex-shrink-0"
                     />
                   ) : (

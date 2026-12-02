@@ -94,8 +94,6 @@ function ForgotPasswordPage() {
                     className={`form-control em-auth-input ${
                       error ? 'is-invalid' : ''
                     }`}
-                    aria-invalid={Boolean(error)}
-                    aria-describedby={error ? 'forgotEmailError' : undefined}
                     placeholder="you@example.com"
                     value={email}
                     onChange={(e) => {
@@ -105,7 +103,7 @@ function ForgotPasswordPage() {
                     autoComplete="email"
                   />
                 </div>
-                {error && <div id="forgotEmailError" className="em-field-error mt-1">{error}</div>}
+                {error && <div className="em-field-error mt-1">{error}</div>}
               </div>
 
               <button

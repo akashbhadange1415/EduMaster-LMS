@@ -2828,19 +2828,3 @@ export function getCourseLessons(course) {
     })
   );
 }
-
-/**
- * Parses a "MM:SS" or "HH:MM:SS" duration string into seconds (defaults to 480s).
- */
-export function parseDurationToSeconds(durationText) {
-  if (!durationText || typeof durationText !== 'string') return 480;
-  const parts = durationText.split(':').map((part) => Number(part));
-  if (parts.some((num) => Number.isNaN(num) || num < 0)) return 480;
-  if (parts.length === 2) {
-    return parts[0] * 60 + parts[1];
-  }
-  if (parts.length === 3) {
-    return parts[0] * 3600 + parts[1] * 60 + parts[2];
-  }
-  return 480;
-}

@@ -62,7 +62,6 @@ function CategoriesSection({ selectedCategory, onSelectCategory }) {
               <div className="col" key={category.id}>
                 <button
                   type="button"
-                  aria-pressed={isSelected}
                   className={`card h-100 w-100 text-start em-category-card ${
                     isSelected ? 'em-category-card-active' : ''
                   }`}

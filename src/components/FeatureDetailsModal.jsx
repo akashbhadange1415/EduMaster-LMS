@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import {
   FaArrowRight,
   FaAward,
@@ -27,53 +27,23 @@ function FeatureDetailsModal({ feature, onClose }) {
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
   const { certificates, enrolledCourses } = useLearning();
-  const dialogRef = useRef(null);
-  const closeButtonRef = useRef(null);
 
   useEffect(() => {
     if (!feature) return undefined;
 
-    const previouslyFocused =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-
-    const focusTimer = setTimeout(() => {
-      closeButtonRef.current?.focus();
-    }, 0);
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         onClose();
-        return;
-      }
-
-      if (event.key === 'Tab' && dialogRef.current) {
-        const focusables = dialogRef.current.querySelectorAll(
-          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        );
-        if (focusables.length === 0) return;
-
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      clearTimeout(focusTimer);
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
-      if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
-        previouslyFocused.focus();
-      }
     };
   }, [feature, onClose]);
 
@@ -104,10 +74,7 @@ function FeatureDetailsModal({ feature, onClose }) {
       aria-labelledby="featureDetailsModalTitle"
       onClick={handleBackdropClick}
     >
-      <div
-        ref={dialogRef}
-        className="modal-dialog modal-dialog-centered modal-dialog-scrollable"
-      >
+      <div className="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div className="modal-content em-feature-modal-content">
           <div className="modal-header em-feature-modal-header pb-3">
             <div className="d-flex align-items-center gap-3 pe-2">
@@ -135,7 +102,6 @@ function FeatureDetailsModal({ feature, onClose }) {
             </div>
 
             <button
-              ref={closeButtonRef}
               type="button"
               className="btn-close"
               aria-label="Close modal"

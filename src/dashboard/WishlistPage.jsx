@@ -121,15 +121,14 @@ function WishlistPage() {
                 {wishlistCourses.map((course) => {
                   const enrolled = isEnrolled(course.id);
                   const effectivePrice =
-                    typeof course.discountedPrice === 'number'
+                    course.discountedPrice !== null && course.discountedPrice !== undefined
                       ? course.discountedPrice
                       : course.price;
                   const isFree = effectivePrice === 0;
                   const hasDiscount =
                     !isFree &&
-                    typeof course.discountedPrice === 'number' &&
+                    course.discountedPrice !== null &&
                     course.discountedPrice < course.price;
-                  const courseRating = Number(course.rating ?? 0);
 
                   return (
                     <div className="col" key={course.id}>
@@ -155,7 +154,7 @@ function WishlistPage() {
                           <div className="d-flex align-items-center justify-content-between gap-2 mb-3">
                             <div className="d-inline-flex align-items-center gap-1 small">
                               <FaStar className="text-warning" size={14} aria-hidden="true" />
-                              <strong className="text-dark">{courseRating.toFixed(1)}</strong>
+                              <strong className="text-dark">{course.rating.toFixed(1)}</strong>
                               {typeof course.reviewsCount === 'number' && (
                                 <span className="text-muted">
                                   ({course.reviewsCount.toLocaleString()})

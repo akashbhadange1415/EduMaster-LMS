@@ -80,11 +80,6 @@ function MyCoursesPage() {
     myCoursesStart + myCoursesPerPage
   );
 
-  const handleTabChange = (nextTab) => {
-    setActiveTab(nextTab);
-    setPageState({ tab: nextTab, page: 1 });
-  };
-
   const handleLogout = () => {
     logoutUser();
     navigate('/login', { replace: true });
@@ -174,7 +169,7 @@ function MyCoursesPage() {
                 role="tab"
                 aria-selected={activeTab === 'all'}
                 className={`btn em-tab-btn ${activeTab === 'all' ? 'em-tab-btn-active' : ''}`}
-                onClick={() => handleTabChange('all')}
+                onClick={() => setActiveTab('all')}
               >
                 All Courses ({enrolledCourses.length})
               </button>
@@ -185,7 +180,7 @@ function MyCoursesPage() {
                 className={`btn em-tab-btn ${
                   activeTab === 'in-progress' ? 'em-tab-btn-active' : ''
                 }`}
-                onClick={() => handleTabChange('in-progress')}
+                onClick={() => setActiveTab('in-progress')}
               >
                 In Progress ({inProgressCourses.length})
               </button>
@@ -196,7 +191,7 @@ function MyCoursesPage() {
                 className={`btn em-tab-btn ${
                   activeTab === 'completed' ? 'em-tab-btn-active' : ''
                 }`}
-                onClick={() => handleTabChange('completed')}
+                onClick={() => setActiveTab('completed')}
               >
                 Completed ({completedCourses.length})
               </button>
@@ -399,7 +394,7 @@ function MyCoursesPage() {
                     <button
                       type="button"
                       className="btn btn-outline-primary"
-                      onClick={() => handleTabChange('all')}
+                      onClick={() => setActiveTab('all')}
                     >
                       View All Enrolled Courses
                     </button>
