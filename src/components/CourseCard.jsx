@@ -17,25 +17,17 @@ import './CourseCard.css';
  * Renders 5-star icons matching a decimal rating.
  */
 function RatingStars({ rating }) {
-  const safeRating = Number(rating ?? 0);
   const stars = [];
   for (let i = 1; i <= 5; i += 1) {
-    if (safeRating >= i) {
-      stars.push(<FaStar key={i} size={13} aria-hidden="true" />);
-    } else if (safeRating >= i - 0.5) {
-      stars.push(<FaStarHalfAlt key={i} size={13} aria-hidden="true" />);
+    if (rating >= i) {
+      stars.push(<FaStar key={i} size={13} />);
+    } else if (rating >= i - 0.5) {
+      stars.push(<FaStarHalfAlt key={i} size={13} />);
     } else {
-      stars.push(<FaRegStar key={i} size={13} aria-hidden="true" />);
+      stars.push(<FaRegStar key={i} size={13} />);
     }
   }
-  return (
-    <span
-      className="em-course-stars d-inline-flex align-items-center gap-1"
-      aria-hidden="true"
-    >
-      {stars}
-    </span>
-  );
+  return <span className="em-course-stars d-inline-flex align-items-center gap-1">{stars}</span>;
 }
 
 /**
@@ -94,16 +86,11 @@ function CourseCard({ course }) {
   return (
     <article className="card h-100 em-course-card">
       <div className="em-course-thumb-wrapper">
-        <Link
-          to={`/course/${course.id}`}
-          className="d-block w-100 h-100"
-          tabIndex={-1}
-          aria-hidden="true"
-        >
+        <Link to={`/course/${course.id}`} className="d-block w-100 h-100">
           <img
             src={thumbnailSrc}
             className="card-img-top em-course-thumb"
-            alt=""
+            alt={course.title}
           />
         </Link>
         {course.badge && <span className="em-course-badge">{course.badge}</span>}
@@ -156,9 +143,7 @@ function CourseCard({ course }) {
         </p>
 
         <div className="d-flex align-items-center gap-2 mb-2">
-          <span className="fw-bold em-course-rating-score">
-            {Number(course.rating ?? 0).toFixed(1)}
-          </span>
+          <span className="fw-bold em-course-rating-score">{course.rating.toFixed(1)}</span>
           <RatingStars rating={course.rating} />
           {typeof course.reviewsCount === 'number' && (
             <span className="text-muted small">

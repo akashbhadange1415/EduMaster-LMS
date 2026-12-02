@@ -1,7 +1,5 @@
 .em-pagination-list {
   gap: 0.3rem;
-  flex-wrap: wrap;
-  justify-content: center;
 }
 
 .em-page-btn {

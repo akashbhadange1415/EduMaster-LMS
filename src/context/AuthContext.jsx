@@ -102,14 +102,7 @@ export function AuthProvider({ children }) {
       createdAt: new Date().toISOString(),
     };
 
-    try {
-      localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify([...users, newUser]));
-    } catch {
-      return {
-        success: false,
-        message: 'Unable to save registration in browser storage. Please free space or allow cookies/storage.',
-      };
-    }
+    localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify([...users, newUser]));
 
     return {
       success: true,
@@ -149,19 +142,12 @@ export function AuthProvider({ children }) {
       createdAt: matchedUser.createdAt || null,
     };
 
-    try {
-      localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(sessionUser));
+    localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(sessionUser));
 
-      if (rememberMe) {
-        localStorage.setItem(REMEMBERED_EMAIL_KEY, normalizedEmail);
-      } else {
-        localStorage.removeItem(REMEMBERED_EMAIL_KEY);
-      }
-    } catch {
-      return {
-        success: false,
-        message: 'Unable to persist login session in browser storage.',
-      };
+    if (rememberMe) {
+      localStorage.setItem(REMEMBERED_EMAIL_KEY, normalizedEmail);
+    } else {
+      localStorage.removeItem(REMEMBERED_EMAIL_KEY);
     }
 
     setCurrentUser(sessionUser);
@@ -251,14 +237,7 @@ export function AuthProvider({ children }) {
         : user
     );
 
-    try {
-      localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(updatedUsers));
-    } catch {
-      return {
-        success: false,
-        message: 'Unable to update demo password in browser storage.',
-      };
-    }
+    localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(updatedUsers));
 
     return {
       success: true,

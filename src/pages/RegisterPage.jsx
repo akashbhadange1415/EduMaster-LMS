@@ -16,7 +16,6 @@ import Navbar from '../components/Navbar';
 import { useAuth } from '../hooks/useAuth';
 import {
   validateEmail,
-  validateFullName,
   validatePasswordStrength,
   validatePhoneNumber,
 } from '../utils/authValidation';
@@ -66,9 +65,8 @@ function RegisterPage() {
   const validateForm = () => {
     const nextErrors = {};
 
-    const nameError = validateFullName(formData.fullName);
-    if (nameError) {
-      nextErrors.fullName = nameError;
+    if (!formData.fullName.trim()) {
+      nextErrors.fullName = 'Full name is required.';
     }
 
     const emailError = validateEmail(formData.email);
@@ -116,9 +114,9 @@ function RegisterPage() {
       phone: formData.phone.replace(/[\s()-]/g, ''),
       password: formData.password,
     });
+    setIsSubmitting(false);
 
     if (!result.success) {
-      setIsSubmitting(false);
       setFormError(result.message);
       return;
     }
@@ -190,8 +188,6 @@ function RegisterPage() {
                     className={`form-control em-auth-input ${
                       errors.fullName ? 'is-invalid' : ''
                     }`}
-                    aria-invalid={Boolean(errors.fullName)}
-                    aria-describedby={errors.fullName ? 'registerNameError' : undefined}
                     placeholder="Alex Johnson"
                     value={formData.fullName}
                     onChange={(e) => updateField('fullName', e.target.value)}
@@ -199,7 +195,7 @@ function RegisterPage() {
                   />
                 </div>
                 {errors.fullName && (
-                  <div id="registerNameError" className="em-field-error mt-1">{errors.fullName}</div>
+                  <div className="em-field-error mt-1">{errors.fullName}</div>
                 )}
               </div>
 
@@ -217,8 +213,6 @@ function RegisterPage() {
                     className={`form-control em-auth-input ${
                       errors.email ? 'is-invalid' : ''
                     }`}
-                    aria-invalid={Boolean(errors.email)}
-                    aria-describedby={errors.email ? 'registerEmailError' : undefined}
                     placeholder="you@example.com"
                     value={formData.email}
                     onChange={(e) => updateField('email', e.target.value)}
@@ -226,7 +220,7 @@ function RegisterPage() {
                   />
                 </div>
                 {errors.email && (
-                  <div id="registerEmailError" className="em-field-error mt-1">{errors.email}</div>
+                  <div className="em-field-error mt-1">{errors.email}</div>
                 )}
               </div>
 
@@ -244,8 +238,6 @@ function RegisterPage() {
                     className={`form-control em-auth-input ${
                       errors.phone ? 'is-invalid' : ''
                     }`}
-                    aria-invalid={Boolean(errors.phone)}
-                    aria-describedby={errors.phone ? 'registerPhoneError' : undefined}
                     placeholder="10-digit phone number (e.g. 5551234567)"
                     value={formData.phone}
                     onChange={(e) => updateField('phone', e.target.value)}
@@ -253,7 +245,7 @@ function RegisterPage() {
                   />
                 </div>
                 {errors.phone && (
-                  <div id="registerPhoneError" className="em-field-error mt-1">{errors.phone}</div>
+                  <div className="em-field-error mt-1">{errors.phone}</div>
                 )}
               </div>
 
@@ -271,10 +263,6 @@ function RegisterPage() {
                     className={`form-control em-auth-input ${
                       errors.password ? 'is-invalid' : ''
                     }`}
-                    aria-invalid={Boolean(errors.password)}
-                    aria-describedby={
-                      errors.password ? 'registerPasswordHint registerPasswordError' : 'registerPasswordHint'
-                    }
                     placeholder="Create a strong password"
                     value={formData.password}
                     onChange={(e) => updateField('password', e.target.value)}
@@ -284,21 +272,16 @@ function RegisterPage() {
                     type="button"
                     className="btn em-password-toggle"
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    aria-pressed={showPassword}
                     onClick={() => setShowPassword((prev) => !prev)}
                   >
-                    {showPassword ? (
-                      <FaEyeSlash size={15} aria-hidden="true" />
-                    ) : (
-                      <FaEye size={15} aria-hidden="true" />
-                    )}
+                    {showPassword ? <FaEyeSlash size={15} /> : <FaEye size={15} />}
                   </button>
                 </div>
-                <div id="registerPasswordHint" className="form-text em-password-hint">
+                <div className="form-text em-password-hint">
                   Use at least 8 characters with uppercase, lowercase, and a number.
                 </div>
                 {errors.password && (
-                  <div id="registerPasswordError" className="em-field-error mt-1">{errors.password}</div>
+                  <div className="em-field-error mt-1">{errors.password}</div>
                 )}
               </div>
 
@@ -316,8 +299,6 @@ function RegisterPage() {
                     className={`form-control em-auth-input ${
                       errors.confirmPassword ? 'is-invalid' : ''
                     }`}
-                    aria-invalid={Boolean(errors.confirmPassword)}
-                    aria-describedby={errors.confirmPassword ? 'registerConfirmError' : undefined}
                     placeholder="Re-enter your password"
                     value={formData.confirmPassword}
                     onChange={(e) => updateField('confirmPassword', e.target.value)}
@@ -329,18 +310,13 @@ function RegisterPage() {
                     aria-label={
                       showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'
                     }
-                    aria-pressed={showConfirmPassword}
                     onClick={() => setShowConfirmPassword((prev) => !prev)}
                   >
-                    {showConfirmPassword ? (
-                      <FaEyeSlash size={15} aria-hidden="true" />
-                    ) : (
-                      <FaEye size={15} aria-hidden="true" />
-                    )}
+                    {showConfirmPassword ? <FaEyeSlash size={15} /> : <FaEye size={15} />}
                   </button>
                 </div>
                 {errors.confirmPassword && (
-                  <div id="registerConfirmError" className="em-field-error mt-1">{errors.confirmPassword}</div>
+                  <div className="em-field-error mt-1">{errors.confirmPassword}</div>
                 )}
               </div>
 
@@ -352,8 +328,6 @@ function RegisterPage() {
                     className={`form-check-input ${
                       errors.agreeTerms ? 'is-invalid' : ''
                     }`}
-                    aria-invalid={Boolean(errors.agreeTerms)}
-                    aria-describedby={errors.agreeTerms ? 'registerTermsError' : undefined}
                     checked={formData.agreeTerms}
                     onChange={(e) => updateField('agreeTerms', e.target.checked)}
                   />
@@ -362,7 +336,7 @@ function RegisterPage() {
                   </label>
                 </div>
                 {errors.agreeTerms && (
-                  <div id="registerTermsError" className="em-field-error mt-1">{errors.agreeTerms}</div>
+                  <div className="em-field-error mt-1">{errors.agreeTerms}</div>
                 )}
               </div>
 

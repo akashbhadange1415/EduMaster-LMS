@@ -1,67 +1,17 @@
 import { FaChartBar } from 'react-icons/fa';
-import { getCourseLessons, parseDurationToSeconds } from '../data/coursesData';
 import { useLearning } from '../hooks/useLearning';
-
-function toLocalDateKey(dateValue) {
-  const date = new Date(dateValue);
-  if (Number.isNaN(date.getTime())) return null;
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
+import { weeklyLearningData } from './dashboardData';
 
 /**
- * CSS-based 7-day learning hours chart and live course completion summary.
+ * CSS-based weekly learning hours chart and course completion summary.
  */
 function LearningAnalyticsSection() {
-  const { enrolledCourses, allQuizAttempts } = useLearning();
+  const { enrolledCourses } = useLearning();
 
-  const dailyBuckets = [];
-  const today = new Date();
-  for (let offset = 6; offset >= 0; offset -= 1) {
-    const dayDate = new Date(today);
-    dayDate.setDate(today.getDate() - offset);
-    const key = toLocalDateKey(dayDate);
-    const label = dayDate.toLocaleDateString('en-US', { weekday: 'short' });
-    dailyBuckets.push({ key, day: label, seconds: 0 });
-  }
-
-  const bucketMap = new Map(dailyBuckets.map((bucket) => [bucket.key, bucket]));
-
-  enrolledCourses.forEach((entry) => {
-    const completedIds = new Set(entry.completedLessons || []);
-    if (completedIds.size === 0) return;
-
-    const activityKey = toLocalDateKey(entry.lastAccessedAt || entry.enrolledAt);
-    const bucket = activityKey ? bucketMap.get(activityKey) : null;
-    if (!bucket) return;
-
-    getCourseLessons(entry.course).forEach((lesson) => {
-      if (completedIds.has(lesson.lessonId)) {
-        bucket.seconds += parseDurationToSeconds(lesson.duration);
-      }
-    });
-  });
-
-  allQuizAttempts.forEach((attempt) => {
-    const attemptKey = toLocalDateKey(attempt.attemptedAt);
-    const bucket = attemptKey ? bucketMap.get(attemptKey) : null;
-    if (bucket) {
-      bucket.seconds += Number(attempt.timeTakenSeconds) || 0;
-    }
-  });
-
-  const dailyHours = dailyBuckets.map((bucket) => ({
-    day: bucket.day,
-    hours: Number((bucket.seconds / 3600).toFixed(1)),
-  }));
-
-  const weeklyTotalHours = dailyHours
-    .reduce((sum, item) => sum + item.hours, 0)
-    .toFixed(1);
-
-  const maxHours = Math.max(...dailyHours.map((item) => item.hours), 1);
+  const maxHours = Math.max(
+    ...weeklyLearningData.dailyHours.map((item) => item.hours),
+    1
+  );
 
   const completedCourses = enrolledCourses.filter(
     (item) => item.progressPercent === 100
@@ -90,16 +40,16 @@ function LearningAnalyticsSection() {
             <span>Learning Analytics</span>
           </h2>
           <p className="text-muted small mb-0">
-            Last 7 days study activity &amp; enrolled course progress summary.
+            Sample weekly study chart &amp; enrolled course progress summary.
           </p>
         </div>
         <span className="fw-bold text-primary small">
-          {weeklyTotalHours}h this week
+          {weeklyLearningData.totalHours}h demo week
         </span>
       </div>
 
-      <div className="em-analytics-chart mb-4" role="img" aria-label="Last 7 days learning hours bar chart">
-        {dailyHours.map((entry) => {
+      <div className="em-analytics-chart mb-4" role="img" aria-label="Weekly learning hours bar chart">
+        {weeklyLearningData.dailyHours.map((entry) => {
           const heightPercent = Math.round((entry.hours / maxHours) * 100);
           return (
             <div className="em-analytics-bar-col" key={entry.day}>

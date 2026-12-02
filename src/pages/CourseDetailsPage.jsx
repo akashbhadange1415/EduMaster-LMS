@@ -8,6 +8,7 @@ import {
   FaCheck,
   FaCheckCircle,
   FaChevronDown,
+  FaChevronRight,
   FaChevronUp,
   FaClock,
   FaExclamationTriangle,
@@ -31,25 +32,17 @@ import './CourseDetailsPage.css';
  * Renders 5-star icons matching a decimal rating.
  */
 function DetailRatingStars({ rating }) {
-  const safeRating = Number(rating ?? 0);
   const stars = [];
   for (let i = 1; i <= 5; i += 1) {
-    if (safeRating >= i) {
-      stars.push(<FaStar key={i} size={14} aria-hidden="true" />);
-    } else if (safeRating >= i - 0.5) {
-      stars.push(<FaStarHalfAlt key={i} size={14} aria-hidden="true" />);
+    if (rating >= i) {
+      stars.push(<FaStar key={i} size={14} />);
+    } else if (rating >= i - 0.5) {
+      stars.push(<FaStarHalfAlt key={i} size={14} />);
     } else {
-      stars.push(<FaRegStar key={i} size={14} aria-hidden="true" />);
+      stars.push(<FaRegStar key={i} size={14} />);
     }
   }
-  return (
-    <span
-      className="em-details-stars d-inline-flex align-items-center gap-1"
-      aria-hidden="true"
-    >
-      {stars}
-    </span>
-  );
+  return <span className="em-details-stars d-inline-flex align-items-center gap-1">{stars}</span>;
 }
 
 /**
@@ -105,16 +98,11 @@ function CourseDetailsContent({ courseId }) {
   const savedInWishlist = isInWishlist(course.id);
 
   const effectivePrice =
-    typeof course.discountedPrice === 'number'
+    course.discountedPrice !== null && course.discountedPrice !== undefined
       ? course.discountedPrice
       : course.price;
   const isFree = effectivePrice === 0;
-  const hasDiscount =
-    !isFree &&
-    typeof course.discountedPrice === 'number' &&
-    course.discountedPrice < course.price;
-  const studentTotal = course.students ?? course.studentsCount ?? 0;
-  const courseRating = Number(course.rating ?? 0);
+  const hasDiscount = !isFree && course.discountedPrice !== null && course.discountedPrice < course.price;
   const discountPercent = hasDiscount
     ? Math.round(((course.price - course.discountedPrice) / course.price) * 100)
     : 0;
@@ -180,8 +168,9 @@ function CourseDetailsContent({ courseId }) {
                     Courses
                   </Link>
                 </li>
-                <li className="breadcrumb-item active text-light opacity-75" aria-current="page">
-                  {course.category}
+                <li className="breadcrumb-item active text-light opacity-75 d-flex align-items-center gap-1" aria-current="page">
+                  <FaChevronRight size={10} aria-hidden="true" />
+                  <span>{course.category}</span>
                 </li>
               </ol>
             </nav>
@@ -209,8 +198,8 @@ function CourseDetailsContent({ courseId }) {
 
                 <div className="d-flex flex-wrap align-items-center gap-3 gap-md-4 mb-3 small">
                   <div className="d-flex align-items-center gap-2">
-                    <span className="fw-bold text-warning">{courseRating.toFixed(1)}</span>
-                    <DetailRatingStars rating={courseRating} />
+                    <span className="fw-bold text-warning">{course.rating.toFixed(1)}</span>
+                    <DetailRatingStars rating={course.rating} />
                     {typeof course.reviewsCount === 'number' && (
                       <span className="text-light opacity-75">
                         ({course.reviewsCount.toLocaleString()} ratings)
@@ -220,11 +209,11 @@ function CourseDetailsContent({ courseId }) {
 
                   <div className="d-flex align-items-center gap-2 text-light">
                     <FaUsers size={14} aria-hidden="true" />
-                    <span>{studentTotal.toLocaleString()} students</span>
+                    <span>{course.students.toLocaleString()} students</span>
                   </div>
                 </div>
 
-                <div className="d-flex flex-wrap align-items-center gap-3 gap-md-4 small text-light">
+                <div className="d-flex flex-wrap align-items-center gap-3 gap-md-4 small text-light opacity-90">
                   <span className="d-inline-flex align-items-center gap-2">
                     <FaChalkboardTeacher size={14} aria-hidden="true" />
                     <span>
@@ -296,15 +285,13 @@ function CourseDetailsContent({ courseId }) {
                   <div className="d-flex flex-column gap-2">
                     {course.curriculum?.map((section, index) => {
                       const isOpen = openSectionIndex === index;
-                      const panelId = `course-section-${section.sectionId || index}`;
 
                       return (
-                        <div className="em-curriculum-item" key={section.sectionId || index}>
+                        <div className="em-curriculum-item" key={section.sectionTitle}>
                           <button
                             type="button"
-                            className="em-curriculum-trigger w-100 d-flex flex-wrap justify-content-between align-items-center gap-2 text-start"
+                            className="em-curriculum-trigger w-100 d-flex justify-content-between align-items-center text-start"
                             aria-expanded={isOpen}
-                            aria-controls={panelId}
                             onClick={() => toggleSection(index)}
                           >
                             <div className="d-flex align-items-center gap-2 pe-2">
@@ -321,10 +308,10 @@ function CourseDetailsContent({ courseId }) {
                           </button>
 
                           {isOpen && (
-                            <ul id={panelId} className="list-unstyled mb-0 em-curriculum-lessons">
-                              {(section.lessons || []).map((lesson, lessonIdx) => {
+                            <ul className="list-unstyled mb-0 em-curriculum-lessons">
+                              {section.lessons.map((lesson) => {
                                 const lessonKey =
-                                  typeof lesson === 'string' ? lesson : lesson.lessonId || lessonIdx;
+                                  typeof lesson === 'string' ? lesson : lesson.lessonId;
                                 const lessonTitle =
                                   typeof lesson === 'string' ? lesson : lesson.title;
                                 const lessonDuration =

@@ -27,7 +27,7 @@ export const whyChooseData = [
     description:
       'Enroll once and revisit course videos, downloadable resources, and future updates whenever you need a refresher.',
     iconKey: 'lifetime',
-    accentColor: '#047857',
+    accentColor: '#059669',
     bgTint: '#ecfdf5',
     hoverBgTint: '#d1fae5',
     modalTitle: 'Lifetime Course Access',
@@ -49,7 +49,7 @@ export const whyChooseData = [
     description:
       'Study at your own pace on desktop, tablet, or mobile so learning fits naturally around your daily schedule.',
     iconKey: 'flexible',
-    accentColor: '#0369a1',
+    accentColor: '#0284c7',
     bgTint: '#f0f9ff',
     hoverBgTint: '#e0f2fe',
     modalTitle: 'Learn Anytime, Anywhere',

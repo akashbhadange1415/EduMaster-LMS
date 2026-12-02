@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   FaArrowRight,
   FaCheckCircle,
@@ -15,9 +15,8 @@ import {
 import { Link } from 'react-router-dom';
 import Footer from '../components/Footer';
 import Navbar from '../components/Navbar';
-import { coursesData } from '../data/coursesData';
 import { useAuth } from '../hooks/useAuth';
-import { validateEmail, validateFullName } from '../utils/authValidation';
+import { validateEmail } from '../utils/authValidation';
 import './ContactPage.css';
 
 const SUPPORT_REQUESTS_KEY = 'edumaster_support_requests';
@@ -47,7 +46,8 @@ const SUPPORT_CATEGORY_DETAILS = {
     suggestedSubject: 'Help with student account or login',
   },
   'Course Access': {
-    summary: `Browse all ${coursesData.length} courses, enroll in free or paid demo programs, and launch lessons from My Courses.`,
+    summary:
+      'Browse all 12 courses, enroll in free or paid demo programs, and launch lessons from My Courses.',
     tips: [
       'Enroll from the Course Details page before opening the learning player.',
       'Access all your active courses inside Dashboard -> My Courses.',
@@ -118,15 +118,15 @@ const CONTACT_CHANNELS = [
   {
     id: 'email',
     icon: FaEnvelope,
-    label: 'Support Email',
-    value: 'akashbhadange1415@gmail.com',
-    hint: 'Student inquiry email address',
+    label: 'Support Email (Demo)',
+    value: 'support@edumaster-demo.edu',
+    hint: 'Demo inquiry email address',
   },
   {
     id: 'phone',
     icon: FaPhoneAlt,
-    label: 'Student Helpline',
-    value: '+91 7028377787',
+    label: 'Student Helpline (Placeholder)',
+    value: '+1 (555) 234-5678',
     hint: 'Mon - Fri, 9:00 AM - 6:00 PM',
   },
   {
@@ -157,12 +157,7 @@ function readSavedSupportRequests() {
 }
 
 function saveSupportRequests(requests) {
-  try {
-    localStorage.setItem(SUPPORT_REQUESTS_KEY, JSON.stringify(requests));
-    return true;
-  } catch {
-    return false;
-  }
+  localStorage.setItem(SUPPORT_REQUESTS_KEY, JSON.stringify(requests));
 }
 
 function formatSubmittedTimestamp(isoDate) {
@@ -185,16 +180,6 @@ function ContactPage() {
   const { currentUser } = useAuth();
   const inquiryCardRef = useRef(null);
   const subjectInputRef = useRef(null);
-  const focusTimerRef = useRef(null);
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
-    return () => {
-      if (focusTimerRef.current) {
-        clearTimeout(focusTimerRef.current);
-      }
-    };
-  }, []);
 
   const [formData, setFormData] = useState(() => ({
     fullName: currentUser?.fullName || '',
@@ -248,10 +233,7 @@ function ContactPage() {
     }
 
     inquiryCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    if (focusTimerRef.current) {
-      clearTimeout(focusTimerRef.current);
-    }
-    focusTimerRef.current = setTimeout(() => {
+    setTimeout(() => {
       subjectInputRef.current?.focus();
     }, 180);
   };
@@ -269,12 +251,14 @@ function ContactPage() {
 
   const validateForm = () => {
     const nextErrors = {};
+    const trimmedName = formData.fullName.trim();
     const trimmedSubject = formData.subject.trim();
     const trimmedMessage = formData.message.trim();
 
-    const nameError = validateFullName(formData.fullName);
-    if (nameError) {
-      nextErrors.fullName = nameError;
+    if (!trimmedName) {
+      nextErrors.fullName = 'Full name is required.';
+    } else if (trimmedName.length < 2) {
+      nextErrors.fullName = 'Full name must be at least 2 characters.';
     }
 
     const emailError = validateEmail(formData.email);
@@ -310,12 +294,8 @@ function ContactPage() {
     }
 
     const now = new Date();
-    const uniqueSuffix = `${String(now.getTime()).slice(-6)}-${Math.random()
-      .toString(36)
-      .slice(2, 6)
-      .toUpperCase()}`;
     const requestRecord = {
-      id: `SUP-${uniqueSuffix}`,
+      id: `SUP-${String(now.getTime()).slice(-6)}`,
       fullName: formData.fullName.trim(),
       email: formData.email.trim(),
       category: formData.category,
@@ -338,11 +318,7 @@ function ContactPage() {
   };
 
   const handleClearSavedRequests = () => {
-    try {
-      localStorage.removeItem(SUPPORT_REQUESTS_KEY);
-    } catch {
-      // Ignore storage removal errors in restricted environments
-    }
+    localStorage.removeItem(SUPPORT_REQUESTS_KEY);
     setSavedRequests([]);
     setSubmittedTicket(null);
   };
@@ -361,7 +337,7 @@ function ContactPage() {
                   Student Help &amp; Support Center
                 </span>
                 <h1 className="display-6 fw-bold text-white mb-2">Contact EduMaster Support</h1>
-                <p className="text-white mb-0 em-contact-hero-copy">
+                <p className="text-light opacity-75 mb-0 em-contact-hero-copy">
                   Need help with course enrollment, video lessons, quizzes, certificates, or your
                   student profile? Send us a support request below.
                 </p>
@@ -535,14 +511,12 @@ function ContactPage() {
                           name="fullName"
                           type="text"
                           className={`form-control ${errors.fullName ? 'is-invalid' : ''}`}
-                          aria-invalid={Boolean(errors.fullName)}
-                          aria-describedby={errors.fullName ? 'contact-fullName-error' : undefined}
                           placeholder="Enter your full name"
                           value={formData.fullName}
                           onChange={handleFieldChange}
                         />
                         {errors.fullName && (
-                          <div id="contact-fullName-error" className="invalid-feedback">{errors.fullName}</div>
+                          <div className="invalid-feedback">{errors.fullName}</div>
                         )}
                       </div>
 
@@ -555,15 +529,11 @@ function ContactPage() {
                           name="email"
                           type="email"
                           className={`form-control ${errors.email ? 'is-invalid' : ''}`}
-                          aria-invalid={Boolean(errors.email)}
-                          aria-describedby={errors.email ? 'contact-email-error' : undefined}
                           placeholder="you@example.com"
                           value={formData.email}
                           onChange={handleFieldChange}
                         />
-                        {errors.email && (
-                          <div id="contact-email-error" className="invalid-feedback">{errors.email}</div>
-                        )}
+                        {errors.email && <div className="invalid-feedback">{errors.email}</div>}
                       </div>
 
                       <div className="col-md-6">
@@ -574,8 +544,6 @@ function ContactPage() {
                           id="contact-category"
                           name="category"
                           className={`form-select ${errors.category ? 'is-invalid' : ''}`}
-                          aria-invalid={Boolean(errors.category)}
-                          aria-describedby={errors.category ? 'contact-category-error' : undefined}
                           value={formData.category}
                           onChange={handleFieldChange}
                         >
@@ -586,7 +554,7 @@ function ContactPage() {
                           ))}
                         </select>
                         {errors.category && (
-                          <div id="contact-category-error" className="invalid-feedback">{errors.category}</div>
+                          <div className="invalid-feedback">{errors.category}</div>
                         )}
                       </div>
 
@@ -600,14 +568,12 @@ function ContactPage() {
                           name="subject"
                           type="text"
                           className={`form-control ${errors.subject ? 'is-invalid' : ''}`}
-                          aria-invalid={Boolean(errors.subject)}
-                          aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
                           placeholder="Brief summary of your question"
                           value={formData.subject}
                           onChange={handleFieldChange}
                         />
                         {errors.subject && (
-                          <div id="contact-subject-error" className="invalid-feedback">{errors.subject}</div>
+                          <div className="invalid-feedback">{errors.subject}</div>
                         )}
                       </div>
 
@@ -620,14 +586,12 @@ function ContactPage() {
                           name="message"
                           rows={5}
                           className={`form-control ${errors.message ? 'is-invalid' : ''}`}
-                          aria-invalid={Boolean(errors.message)}
-                          aria-describedby={errors.message ? 'contact-message-error' : undefined}
                           placeholder="Describe your question, lesson or quiz details, or account issue..."
                           value={formData.message}
                           onChange={handleFieldChange}
                         />
                         {errors.message && (
-                          <div id="contact-message-error" className="invalid-feedback">{errors.message}</div>
+                          <div className="invalid-feedback">{errors.message}</div>
                         )}
                       </div>
 
@@ -672,15 +636,15 @@ function ContactPage() {
                       {savedRequests.map((req) => (
                         <div key={req.id} className="em-contact-saved-item p-3">
                           <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
-                            <span className="fw-semibold text-dark small text-break">
+                            <span className="fw-semibold text-dark small">
                               {req.id} &bull; {req.subject}
                             </span>
                             <span className="badge text-bg-light border text-primary">
                               {req.category}
                             </span>
                           </div>
-                          <p className="small text-secondary mb-1 text-break">{req.message}</p>
-                          <small className="text-muted text-break d-block">
+                          <p className="small text-secondary mb-1">{req.message}</p>
+                          <small className="text-muted">
                             {req.fullName} ({req.email}) &bull;{' '}
                             {formatSubmittedTimestamp(req.submittedAt)}
                           </small>

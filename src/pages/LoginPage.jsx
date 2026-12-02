@@ -37,10 +37,7 @@ function LoginPage() {
   const [successMessage, setSuccessMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const from = location.state?.from;
-  const intendedDestination = from
-    ? `${from.pathname || '/'}${from.search || ''}${from.hash || ''}`
-    : '/';
+  const intendedDestination = location.state?.from?.pathname || '/';
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -75,9 +72,9 @@ function LoginPage() {
 
     setIsSubmitting(true);
     const result = await loginUser({ email, password, rememberMe });
+    setIsSubmitting(false);
 
     if (!result.success) {
-      setIsSubmitting(false);
       setFormError(result.message);
       return;
     }
@@ -112,10 +109,7 @@ function LoginPage() {
             </div>
 
             {location.state?.from && !successMessage && (
-              <div
-                className="alert alert-info d-flex align-items-start gap-2 small py-2 px-3 mb-3"
-                role="status"
-              >
+              <div className="alert alert-info d-flex align-items-start gap-2 small py-2 px-3 mb-3">
                 <FaInfoCircle size={15} className="mt-1 flex-shrink-0" aria-hidden="true" />
                 <span>
                   {location.state.authNotice || 'Please log in to access that page.'}
@@ -158,8 +152,6 @@ function LoginPage() {
                     className={`form-control em-auth-input ${
                       errors.email ? 'is-invalid' : ''
                     }`}
-                    aria-invalid={Boolean(errors.email)}
-                    aria-describedby={errors.email ? 'loginEmailError' : undefined}
                     placeholder="you@example.com"
                     value={email}
                     onChange={(e) => {
@@ -170,7 +162,7 @@ function LoginPage() {
                   />
                 </div>
                 {errors.email && (
-                  <div id="loginEmailError" className="em-field-error mt-1">{errors.email}</div>
+                  <div className="em-field-error mt-1">{errors.email}</div>
                 )}
               </div>
 
@@ -188,8 +180,6 @@ function LoginPage() {
                     className={`form-control em-auth-input ${
                       errors.password ? 'is-invalid' : ''
                     }`}
-                    aria-invalid={Boolean(errors.password)}
-                    aria-describedby={errors.password ? 'loginPasswordError' : undefined}
                     placeholder="Enter your password"
                     value={password}
                     onChange={(e) => {
@@ -202,18 +192,13 @@ function LoginPage() {
                     type="button"
                     className="btn em-password-toggle"
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    aria-pressed={showPassword}
                     onClick={() => setShowPassword((prev) => !prev)}
                   >
-                    {showPassword ? (
-                      <FaEyeSlash size={15} aria-hidden="true" />
-                    ) : (
-                      <FaEye size={15} aria-hidden="true" />
-                    )}
+                    {showPassword ? <FaEyeSlash size={15} /> : <FaEye size={15} />}
                   </button>
                 </div>
                 {errors.password && (
-                  <div id="loginPasswordError" className="em-field-error mt-1">{errors.password}</div>
+                  <div className="em-field-error mt-1">{errors.password}</div>
                 )}
               </div>
 

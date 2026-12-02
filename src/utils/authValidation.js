@@ -3,20 +3,6 @@ const PHONE_DIGITS_REGEX = /^\d{10}$/;
 const REMEMBERED_EMAIL_KEY = 'edumaster_remembered_email';
 
 /**
- * Validates a full name and returns an error message or empty string.
- */
-export function validateFullName(fullName) {
-  const trimmed = (fullName || '').trim();
-  if (!trimmed) {
-    return 'Full name is required.';
-  }
-  if (trimmed.length < 2) {
-    return 'Full name must be at least 2 characters.';
-  }
-  return '';
-}
-
-/**
  * Validates an email address and returns an error message or empty string.
  */
 export function validateEmail(email) {

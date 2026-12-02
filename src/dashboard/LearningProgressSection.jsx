@@ -1,13 +1,12 @@
 import { FaChalkboardTeacher, FaPlayCircle } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
-import { getCourseLessons } from '../data/coursesData';
 import { useLearning } from '../hooks/useLearning';
 
 /**
  * Displays progress across enrolled courses from LearningContext.
  */
 function LearningProgressSection() {
-  const { enrolledCourses, getInitialLessonId } = useLearning();
+  const { enrolledCourses } = useLearning();
 
   return (
     <section className="card em-dash-card p-4" aria-label="Learning progress">
@@ -38,17 +37,10 @@ function LearningProgressSection() {
                 ? completedLessonsCount
                 : completedLectures;
               const shownTotal = totalLessonsCount || course.lectures;
-              const lessons = getCourseLessons(course);
-              const nextLessonId = getInitialLessonId(course.id);
-              const nextLesson = lessons.find((item) => item.lessonId === nextLessonId);
-              const progressNote =
+              const nextSection =
                 progressPercent === 100
-                  ? 'Status: Course Completed — Review Lessons'
-                  : `Next: ${
-                      nextLesson?.title ||
-                      course.curriculum?.[0]?.sectionTitle ||
-                      'Start Next Lesson'
-                    }`;
+                  ? 'Course Completed — Review Lessons'
+                  : course.curriculum?.[0]?.sectionTitle || 'Start Next Lesson';
 
               return (
                 <article
@@ -61,7 +53,7 @@ function LearningProgressSection() {
                     className="em-dash-progress-thumb"
                   />
 
-                  <div className="flex-grow-1 min-w-0">
+                  <div className="flex-grow-1">
                     <div className="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-1">
                       <h3 className="h6 fw-bold text-dark mb-0">{course.title}</h3>
                       <span className="fw-bold small text-primary">
@@ -93,7 +85,7 @@ function LearningProgressSection() {
                         style={{ width: `${progressPercent}%` }}
                       />
                     </div>
-                    <small className="text-muted">{progressNote}</small>
+                    <small className="text-muted">Next: {nextSection}</small>
                   </div>
 
                   <div className="flex-shrink-0 d-flex gap-2">

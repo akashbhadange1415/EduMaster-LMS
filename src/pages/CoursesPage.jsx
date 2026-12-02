@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import {
   FaBookOpen,
   FaBullhorn,
   FaChartBar,
+  FaChevronRight,
   FaCode,
   FaFilter,
   FaJava,
@@ -84,12 +85,8 @@ function CoursesPage() {
 
   const filterKey = `${selectedCategory}::${searchQuery.trim().toLowerCase()}::${priceFilter}::${ratingFilter}::${selectedLevels.join(',')}::${sortBy}`;
   const [pageState, setPageState] = useState({ filterKey, page: 1 });
-  const prevHashRef = useRef(location.hash);
 
   useEffect(() => {
-    const prevHash = prevHashRef.current;
-    prevHashRef.current = location.hash;
-
     if (location.hash === '#course-categories') {
       const categoryEl = document.getElementById('course-categories');
       if (categoryEl) {
@@ -106,9 +103,7 @@ function CoursesPage() {
       return;
     }
 
-    if (!prevHash) {
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, [location.pathname, location.hash]);
 
   const updateSearchParams = (updates) => {
@@ -242,8 +237,9 @@ function CoursesPage() {
                     Home
                   </Link>
                 </li>
-                <li className="breadcrumb-item active" aria-current="page">
-                  Courses
+                <li className="breadcrumb-item active d-flex align-items-center gap-1" aria-current="page">
+                  <FaChevronRight size={10} className="text-muted me-1" aria-hidden="true" />
+                  <span>Courses</span>
                 </li>
               </ol>
             </nav>
@@ -281,7 +277,6 @@ function CoursesPage() {
             <div className="d-flex flex-wrap gap-2" role="group" aria-label="Course categories">
               <button
                 type="button"
-                aria-pressed={selectedCategory === ''}
                 className={`btn em-cat-filter-btn ${
                   selectedCategory === '' ? 'em-cat-filter-btn-active' : ''
                 }`}
@@ -310,7 +305,6 @@ function CoursesPage() {
                   <button
                     key={category.id}
                     type="button"
-                    aria-pressed={isSelected}
                     className={`btn em-cat-filter-btn ${
                       isSelected ? 'em-cat-filter-btn-active' : ''
                     }`}
@@ -575,7 +569,7 @@ function CoursesPage() {
         </section>
       </main>
 
-      <Footer />
+      <Footer onSelectCategory={handleCategorySelect} />
     </div>
   );
 }
