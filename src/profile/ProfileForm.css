@@ -1,0 +1,26 @@
+.em-profile-form-avatar-img,
+.em-profile-form-avatar-fallback {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.em-profile-form-avatar-img {
+  object-fit: cover;
+  border: 2px solid var(--em-primary);
+}
+
+.em-profile-form-avatar-fallback {
+  background-color: var(--em-primary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.em-profile-photo-hint {
+  font-size: 0.78rem;
+}

@@ -1,0 +1,99 @@
+.em-quiz-list-card {
+  border: 1px solid var(--em-border);
+  border-radius: var(--em-radius);
+  background-color: #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.em-quiz-item-card {
+  border: 1px solid var(--em-border);
+  border-radius: 0.75rem;
+  background-color: var(--em-bg-subtle);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.em-quiz-item-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--em-primary);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+}
+
+.em-quiz-attempt-page {
+  background-color: var(--em-bg-subtle);
+}
+
+.em-quiz-topbar {
+  background-color: var(--em-dark);
+  color: #ffffff;
+  border-bottom: 1px solid #1e293b;
+  z-index: 1030;
+}
+
+.em-quiz-topbar-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 0.5rem;
+  background-color: var(--em-primary);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.em-quiz-timer {
+  background-color: #1e293b;
+  color: #ffffff;
+  border: 1px solid #334155;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.em-quiz-timer-urgent {
+  background-color: #dc2626;
+  border-color: #ef4444;
+}
+
+.em-quiz-footer-bar {
+  border: 1px solid var(--em-border);
+  border-radius: var(--em-radius);
+  background-color: #ffffff;
+}
+
+.em-quiz-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1060;
+}
+
+.em-quiz-modal-card {
+  max-width: 440px;
+  width: 100%;
+  border: 1px solid var(--em-border);
+  border-radius: 0.9rem;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.2);
+}
+
+.em-quiz-not-found {
+  max-width: 520px;
+  border: 1px solid var(--em-border);
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+}
+
+.em-quiz-not-found-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: #fef3c7;
+  color: #d97706;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

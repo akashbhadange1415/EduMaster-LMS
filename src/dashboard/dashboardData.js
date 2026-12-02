@@ -1,0 +1,75 @@
+export const dashboardStatsData = [
+  {
+    id: 'enrolled-courses',
+    title: 'Enrolled Courses',
+    value: '0',
+    description: '0 courses in My Courses',
+    iconKey: 'enrolled',
+    accentColor: '#2563eb',
+    bgTint: '#eff6ff',
+  },
+  {
+    id: 'completed-courses',
+    title: 'Completed Courses',
+    value: '0',
+    description: '0 enrolled courses completed',
+    iconKey: 'completed',
+    accentColor: '#059669',
+    bgTint: '#ecfdf5',
+  },
+  {
+    id: 'learning-hours',
+    title: 'Learning Hours',
+    value: '0.0h',
+    description: '0 lessons & quizzes logged',
+    iconKey: 'hours',
+    accentColor: '#7c3aed',
+    bgTint: '#f5f3ff',
+  },
+  {
+    id: 'certificates-earned',
+    title: 'Certificates Earned',
+    value: '0',
+    description: '0 completion certificates earned',
+    iconKey: 'certificates',
+    accentColor: '#d97706',
+    bgTint: '#fffbeb',
+  },
+];
+
+export const dashboardSidebarItems = [
+  { id: 'dashboard', label: 'Dashboard', iconKey: 'dashboard', to: '/dashboard', phaseNote: null },
+  {
+    id: 'my-courses',
+    label: 'My Courses',
+    iconKey: 'courses',
+    to: '/dashboard/my-courses',
+    phaseNote: null,
+  },
+  {
+    id: 'wishlist',
+    label: 'Wishlist',
+    iconKey: 'wishlist',
+    to: '/dashboard/wishlist',
+    phaseNote: null,
+  },
+  {
+    id: 'certificates',
+    label: 'Certificates',
+    iconKey: 'certificates',
+    to: '/dashboard/certificates',
+    phaseNote: null,
+  },
+  {
+    id: 'profile',
+    label: 'My Profile',
+    to: '/dashboard/profile',
+    iconKey: 'profile',
+  },
+  {
+    id: 'settings',
+    label: 'Settings',
+    to: '/dashboard/settings',
+    iconKey: 'settings',
+  },
+];

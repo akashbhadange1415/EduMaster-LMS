@@ -1,0 +1,67 @@
+.em-contact-hero {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 52%, #2563eb 100%);
+}
+
+.em-contact-pill {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-weight: 600;
+  padding: 0.45rem 0.9rem;
+}
+
+.em-contact-hero-copy {
+  max-width: 640px;
+}
+
+.em-contact-demo-box {
+  background-color: rgba(15, 23, 42, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.em-contact-demo-box code {
+  color: #bfdbfe;
+}
+
+.em-contact-card {
+  border: 1px solid var(--em-border);
+  border-radius: var(--em-radius);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.em-contact-channel-item {
+  border: 1px solid var(--em-border);
+  border-radius: 0.65rem;
+  background-color: var(--em-bg-subtle);
+}
+
+.em-contact-channel-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 0.6rem;
+  background-color: var(--em-primary-soft);
+  color: var(--em-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.em-contact-saved-item {
+  border: 1px solid var(--em-border);
+  border-radius: 0.65rem;
+  background-color: #ffffff;
+}
+
+.em-contact-topic-panel {
+  background-color: #f8fbff;
+  border: 1px solid #dbeafe;
+  border-radius: 0.75rem;
+}
+
+.em-contact-topic-badge {
+  background-color: var(--em-primary-soft);
+  color: var(--em-primary);
+  border: 1px solid #bfdbfe;
+  font-weight: 600;
+}

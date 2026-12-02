@@ -1,0 +1,32 @@
+.em-pagination-list {
+  gap: 0.3rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.em-page-btn {
+  border-radius: 0.45rem !important;
+  border-color: var(--em-border);
+  color: var(--em-dark);
+  font-weight: 600;
+  padding: 0.42rem 0.72rem;
+  min-width: 36px;
+}
+
+.em-page-btn:hover {
+  background-color: var(--em-primary-soft);
+  border-color: var(--em-primary);
+  color: var(--em-primary);
+}
+
+.page-item.active .em-page-btn {
+  background-color: var(--em-primary);
+  border-color: var(--em-primary);
+  color: #ffffff;
+}
+
+.page-item.disabled .em-page-btn {
+  color: var(--em-text-muted);
+  background-color: var(--em-bg-subtle);
+  border-color: var(--em-border);
+}

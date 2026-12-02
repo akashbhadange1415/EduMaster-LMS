@@ -1,0 +1,21 @@
+.em-profile-stat-box {
+  background-color: var(--em-bg-subtle);
+  border: 1px solid var(--em-border);
+  border-radius: 0.75rem;
+}
+
+.em-profile-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.em-profile-progress {
+  height: 10px;
+  border-radius: 999px;
+  background-color: #e2e8f0;
+}

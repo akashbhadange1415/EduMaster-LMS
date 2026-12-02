@@ -1,0 +1,224 @@
+.em-navbar-wrapper {
+  border-bottom: 1px solid var(--em-border);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  background-color: #ffffff;
+  z-index: 1030;
+}
+
+.em-navbar {
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+
+.em-brand {
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--em-dark);
+  text-decoration: none;
+}
+
+.em-brand:hover {
+  color: var(--em-dark);
+}
+
+.em-brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 0.55rem;
+  background-color: var(--em-primary);
+  color: #ffffff;
+}
+
+.em-brand-text {
+  letter-spacing: -0.02em;
+}
+
+.em-nav-link {
+  color: var(--em-text);
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.45rem;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.em-nav-link:hover,
+.em-nav-link:focus,
+.em-nav-link.active,
+.em-nav-link-active {
+  color: var(--em-primary);
+  background-color: var(--em-primary-soft);
+}
+
+.em-search-form {
+  min-width: 220px;
+  max-width: 280px;
+}
+
+.em-search-group {
+  border: 1px solid var(--em-border);
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: var(--em-bg-subtle);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.em-search-group:focus-within {
+  border-color: var(--em-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  background-color: #ffffff;
+}
+
+.em-search-icon {
+  background-color: transparent;
+  border: 0;
+  color: var(--em-text-muted);
+  padding-left: 0.9rem;
+  padding-right: 0.35rem;
+}
+
+.em-search-input {
+  border: 0;
+  background-color: transparent;
+  font-size: 0.9rem;
+  color: var(--em-dark);
+  padding-left: 0.25rem;
+}
+
+.em-search-input:focus {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.em-search-clear-btn {
+  border: 0;
+  background-color: transparent;
+  color: var(--em-text-muted);
+  padding: 0 0.75rem 0 0.25rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.em-search-clear-btn:hover {
+  color: var(--em-dark);
+}
+
+.em-btn-login,
+.em-btn-signup {
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.48rem 1rem;
+  border-radius: 0.5rem;
+  white-space: nowrap;
+}
+
+.em-btn-login {
+  border-color: var(--em-dark);
+  color: var(--em-dark);
+}
+
+.em-btn-login:hover {
+  background-color: var(--em-dark);
+  color: #ffffff;
+}
+
+.em-btn-signup {
+  background-color: var(--em-primary);
+  border-color: var(--em-primary);
+}
+
+.em-btn-signup:hover {
+  background-color: var(--em-primary-hover);
+  border-color: var(--em-primary-hover);
+}
+
+.em-user-badge {
+  background-color: var(--em-primary-soft);
+  border: 1px solid #dbeafe;
+  color: var(--em-dark);
+  padding: 0.42rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.em-user-badge:hover {
+  background-color: #dbeafe;
+  color: var(--em-dark);
+}
+
+.em-navbar-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.em-user-name {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.em-btn-dashboard {
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.5rem;
+  white-space: nowrap;
+}
+
+.em-btn-logout {
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.5rem;
+  white-space: nowrap;
+}
+
+.em-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .em-brand {
+    font-size: 1.15rem;
+  }
+
+  .em-nav-link {
+    font-size: 0.87rem;
+    padding: 0.42rem 0.5rem;
+    white-space: nowrap;
+  }
+
+  .em-search-form {
+    min-width: 150px;
+    max-width: 185px;
+    margin-right: 0.5rem !important;
+  }
+
+  .em-user-name {
+    max-width: 90px;
+  }
+
+  .em-btn-dashboard,
+  .em-btn-logout,
+  .em-btn-login,
+  .em-btn-signup {
+    font-size: 0.82rem;
+    padding: 0.4rem 0.65rem;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .em-search-form {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+}

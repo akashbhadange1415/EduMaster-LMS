@@ -1,0 +1,32 @@
+.em-cert-details-bg {
+  background-color: var(--em-bg-subtle);
+}
+
+.em-cert-status-card {
+  max-width: 520px;
+  border: 1px solid var(--em-border);
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+}
+
+.em-cert-denied-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: #fee2e2;
+  color: #b91c1c;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.em-cert-notfound-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: #fef3c7;
+  color: #d97706;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

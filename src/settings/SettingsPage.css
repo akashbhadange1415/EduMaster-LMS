@@ -1,0 +1,28 @@
+.em-settings-tab-btn {
+  border: 0;
+  background-color: transparent;
+  color: var(--em-text);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.em-settings-tab-btn:hover {
+  background-color: var(--em-primary-soft);
+  color: var(--em-primary);
+}
+
+.em-settings-tab-active,
+.em-settings-tab-active:hover {
+  background-color: var(--em-primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.em-settings-switch {
+  width: 2.6rem !important;
+  height: 1.35rem;
+  cursor: pointer;
+}

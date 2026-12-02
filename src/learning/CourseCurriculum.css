@@ -1,0 +1,109 @@
+.em-curriculum-panel {
+  background-color: #ffffff;
+  border: 1px solid var(--em-border);
+  border-radius: var(--em-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 96px);
+  position: sticky;
+  top: 76px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.em-curriculum-header {
+  background-color: #ffffff;
+  flex-shrink: 0;
+}
+
+.em-curr-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--em-primary);
+}
+
+.em-curr-progress {
+  height: 7px;
+  border-radius: 999px;
+  background-color: #e2e8f0;
+}
+
+.em-curriculum-scroll {
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+.em-curr-section-btn {
+  background-color: var(--em-bg-subtle);
+  border: 0;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.em-curr-section-btn:hover {
+  background-color: #f1f5f9;
+}
+
+.em-curr-section-meta {
+  font-size: 0.76rem;
+}
+
+.em-curr-lesson-btn {
+  background-color: #ffffff;
+  border: 0;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.em-curr-lesson-btn:hover {
+  background-color: var(--em-bg-subtle);
+}
+
+.em-curr-lesson-active,
+.em-curr-lesson-active:hover {
+  background-color: var(--em-primary-soft);
+  border-left-color: var(--em-primary);
+}
+
+.em-curr-lesson-active .em-curr-lesson-title {
+  color: var(--em-primary);
+  font-weight: 700;
+}
+
+.em-curr-lesson-title {
+  color: var(--em-dark);
+  line-height: 1.4;
+}
+
+.em-curr-lesson-dur {
+  font-size: 0.75rem;
+}
+
+.em-curr-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.45);
+  z-index: 1045;
+}
+
+@media (max-width: 991.98px) {
+  .em-curriculum-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(340px, 88vw);
+    max-height: 100vh;
+    border-radius: 0;
+    z-index: 1050;
+    transform: translateX(100%);
+    transition: transform 0.22s ease;
+  }
+
+  .em-curriculum-panel-open {
+    transform: translateX(0);
+  }
+}
