@@ -61,6 +61,7 @@ function AccountSettings() {
       return;
     }
 
+    setErrors({});
     setIsSubmitting(true);
     const result = await changePassword({ currentPassword, newPassword });
     setIsSubmitting(false);
@@ -110,7 +111,7 @@ function AccountSettings() {
           <div className="col-sm-6">
             <div className="p-3 bg-light rounded-3 border h-100">
               <div className="text-muted mb-1">Email Address</div>
-              <div className="fw-bold text-dark">{currentUser?.email}</div>
+              <div className="fw-bold text-dark text-break">{currentUser?.email}</div>
             </div>
           </div>
           <div className="col-sm-6">
@@ -169,9 +170,13 @@ function AccountSettings() {
                   id="currentPasswordInput"
                   type={showFields.current ? 'text' : 'password'}
                   className={`form-control ${errors.currentPassword ? 'is-invalid' : ''}`}
+                  aria-invalid={Boolean(errors.currentPassword)}
+                  aria-describedby={errors.currentPassword ? 'currentPasswordError' : undefined}
                   value={currentPassword}
                   onChange={(e) => {
                     setCurrentPassword(e.target.value);
+                    if (formError) setFormError('');
+                    if (successMessage) setSuccessMessage('');
                     if (errors.currentPassword) {
                       setErrors((prev) => ({ ...prev, currentPassword: '' }));
                     }
@@ -181,13 +186,18 @@ function AccountSettings() {
                   type="button"
                   className="btn btn-outline-secondary"
                   aria-label={showFields.current ? 'Hide current password' : 'Show current password'}
+                  aria-pressed={showFields.current}
                   onClick={() => toggleVisibility('current')}
                 >
-                  {showFields.current ? <FaEyeSlash size={14} /> : <FaEye size={14} />}
+                  {showFields.current ? (
+                    <FaEyeSlash size={14} aria-hidden="true" />
+                  ) : (
+                    <FaEye size={14} aria-hidden="true" />
+                  )}
                 </button>
               </div>
               {errors.currentPassword && (
-                <div className="text-danger small mt-1">{errors.currentPassword}</div>
+                <div id="currentPasswordError" className="text-danger small mt-1">{errors.currentPassword}</div>
               )}
             </div>
 
@@ -200,9 +210,15 @@ function AccountSettings() {
                   id="newPasswordInput"
                   type={showFields.next ? 'text' : 'password'}
                   className={`form-control ${errors.newPassword ? 'is-invalid' : ''}`}
+                  aria-invalid={Boolean(errors.newPassword)}
+                  aria-describedby={
+                    errors.newPassword ? 'newPasswordHint newPasswordError' : 'newPasswordHint'
+                  }
                   value={newPassword}
                   onChange={(e) => {
                     setNewPassword(e.target.value);
+                    if (formError) setFormError('');
+                    if (successMessage) setSuccessMessage('');
                     if (errors.newPassword) {
                       setErrors((prev) => ({ ...prev, newPassword: '' }));
                     }
@@ -212,16 +228,21 @@ function AccountSettings() {
                   type="button"
                   className="btn btn-outline-secondary"
                   aria-label={showFields.next ? 'Hide new password' : 'Show new password'}
+                  aria-pressed={showFields.next}
                   onClick={() => toggleVisibility('next')}
                 >
-                  {showFields.next ? <FaEyeSlash size={14} /> : <FaEye size={14} />}
+                  {showFields.next ? (
+                    <FaEyeSlash size={14} aria-hidden="true" />
+                  ) : (
+                    <FaEye size={14} aria-hidden="true" />
+                  )}
                 </button>
               </div>
-              <div className="form-text">
+              <div id="newPasswordHint" className="form-text">
                 Minimum 8 characters with uppercase, lowercase, and a number.
               </div>
               {errors.newPassword && (
-                <div className="text-danger small mt-1">{errors.newPassword}</div>
+                <div id="newPasswordError" className="text-danger small mt-1">{errors.newPassword}</div>
               )}
             </div>
 
@@ -234,9 +255,13 @@ function AccountSettings() {
                   id="confirmNewPasswordInput"
                   type={showFields.confirm ? 'text' : 'password'}
                   className={`form-control ${errors.confirmPassword ? 'is-invalid' : ''}`}
+                  aria-invalid={Boolean(errors.confirmPassword)}
+                  aria-describedby={errors.confirmPassword ? 'confirmPasswordError' : undefined}
                   value={confirmPassword}
                   onChange={(e) => {
                     setConfirmPassword(e.target.value);
+                    if (formError) setFormError('');
+                    if (successMessage) setSuccessMessage('');
                     if (errors.confirmPassword) {
                       setErrors((prev) => ({ ...prev, confirmPassword: '' }));
                     }
@@ -246,13 +271,18 @@ function AccountSettings() {
                   type="button"
                   className="btn btn-outline-secondary"
                   aria-label={showFields.confirm ? 'Hide confirm password' : 'Show confirm password'}
+                  aria-pressed={showFields.confirm}
                   onClick={() => toggleVisibility('confirm')}
                 >
-                  {showFields.confirm ? <FaEyeSlash size={14} /> : <FaEye size={14} />}
+                  {showFields.confirm ? (
+                    <FaEyeSlash size={14} aria-hidden="true" />
+                  ) : (
+                    <FaEye size={14} aria-hidden="true" />
+                  )}
                 </button>
               </div>
               {errors.confirmPassword && (
-                <div className="text-danger small mt-1">{errors.confirmPassword}</div>
+                <div id="confirmPasswordError" className="text-danger small mt-1">{errors.confirmPassword}</div>
               )}
             </div>
           </div>
