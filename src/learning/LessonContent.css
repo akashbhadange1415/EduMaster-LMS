@@ -1,0 +1,20 @@
+.em-lesson-content-card {
+  border: 1px solid var(--em-border);
+  border-radius: var(--em-radius);
+  background-color: #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.em-lesson-step-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--em-primary);
+  background-color: var(--em-primary-soft);
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+}
+
+.em-lesson-desc {
+  line-height: 1.65;
+  font-size: 0.98rem;
+}

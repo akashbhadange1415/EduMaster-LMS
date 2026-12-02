@@ -1,0 +1,99 @@
+.em-hero-section {
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5ff 100%);
+  border-bottom: 1px solid var(--em-border);
+  padding: 4rem 0;
+}
+
+.em-hero-badge {
+  background-color: var(--em-primary-soft);
+  color: var(--em-primary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+}
+
+.em-hero-title {
+  color: var(--em-dark);
+  font-weight: 800;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.em-hero-subtitle {
+  color: var(--em-text-muted);
+  font-size: 1.1rem;
+  line-height: 1.65;
+  max-width: 540px;
+}
+
+.em-hero-btn-primary {
+  background-color: var(--em-primary);
+  border-color: var(--em-primary);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.72rem 1.45rem;
+  border-radius: 0.55rem;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.em-hero-btn-primary:hover {
+  background-color: var(--em-primary-hover);
+  border-color: var(--em-primary-hover);
+  transform: translateY(-1px);
+}
+
+.em-hero-btn-secondary {
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.72rem 1.45rem;
+  border-radius: 0.55rem;
+  border-color: var(--em-dark);
+  color: var(--em-dark);
+  background-color: #ffffff;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.em-hero-btn-secondary:hover {
+  background-color: var(--em-dark);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.em-hero-stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 0.55rem;
+  background-color: #ffffff;
+  border: 1px solid var(--em-border);
+  color: var(--em-primary);
+}
+
+.em-hero-stat-amber {
+  color: var(--em-amber);
+}
+
+.em-hero-image-card {
+  background-color: #ffffff;
+  border: 1px solid var(--em-border);
+  border-radius: 1rem;
+  padding: 0.65rem;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+}
+
+.em-hero-image {
+  width: 100%;
+  border-radius: 0.7rem;
+  display: block;
+  object-fit: cover;
+}
+
+@media (max-width: 991.98px) {
+  .em-hero-section {
+    padding: 3rem 0;
+  }
+}

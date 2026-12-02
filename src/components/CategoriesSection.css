@@ -1,0 +1,29 @@
+.em-category-card {
+  border: 1px solid var(--em-border);
+  border-radius: var(--em-radius);
+  background-color: #ffffff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.em-category-card:hover {
+  transform: translateY(-4px);
+  background-color: #fcfdff;
+  border-color: #93c5fd;
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.07);
+}
+
+.em-category-card-active {
+  border-color: var(--em-primary);
+  background-color: var(--em-primary-soft);
+}
+
+.em-category-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 0.75rem;
+  flex-shrink: 0;
+}

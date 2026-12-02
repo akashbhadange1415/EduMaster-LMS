@@ -1,0 +1,53 @@
+.em-review-container {
+  max-width: 860px;
+}
+
+.em-review-header-card {
+  border: 1px solid var(--em-border);
+  border-radius: var(--em-radius);
+  background-color: #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.em-review-question-card {
+  border: 1px solid var(--em-border);
+  border-left-width: 4px;
+  border-radius: var(--em-radius);
+  background-color: #ffffff;
+}
+
+.em-review-border-correct {
+  border-left-color: #16a34a;
+}
+
+.em-review-border-wrong {
+  border-left-color: #dc2626;
+}
+
+.em-review-border-neutral {
+  border-left-color: #64748b;
+}
+
+.em-review-option {
+  border: 1px solid var(--em-border);
+  border-radius: 0.55rem;
+  background-color: var(--em-bg-subtle);
+}
+
+.em-review-option-correct {
+  border-color: #86efac;
+  background-color: #f0fdf4;
+  color: #14532d;
+}
+
+.em-review-option-wrong {
+  border-color: #fca5a5;
+  background-color: #fef2f2;
+  color: #7f1d1d;
+}
+
+.em-review-explanation {
+  background-color: var(--em-primary-soft);
+  border: 1px solid #dbeafe;
+  border-radius: 0.55rem;
+}

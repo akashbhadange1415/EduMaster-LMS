@@ -1,0 +1,31 @@
+.em-wishlist-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.em-wishlist-card:hover {
+  transform: translateY(-3px);
+}
+
+.em-wishlist-thumb-wrap {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--em-bg-subtle);
+}
+
+.em-wishlist-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.em-wishlist-empty-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #fef2f2;
+  color: #ef4444;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

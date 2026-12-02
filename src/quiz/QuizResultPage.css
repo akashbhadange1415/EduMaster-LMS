@@ -1,0 +1,45 @@
+.em-result-card {
+  max-width: 780px;
+  border: 1px solid var(--em-border);
+  border-radius: 1rem;
+  background-color: #ffffff;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.em-result-status-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.em-result-pass-icon {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.em-result-fail-icon {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.em-result-student-bar {
+  background-color: var(--em-bg-subtle);
+  border: 1px solid var(--em-border);
+  border-radius: 0.65rem;
+}
+
+.em-result-progress {
+  height: 10px;
+  border-radius: 999px;
+  background-color: #e2e8f0;
+}
+
+.em-result-metric {
+  background-color: var(--em-bg-subtle);
+  border: 1px solid var(--em-border);
+  border-radius: 0.75rem;
+  text-align: center;
+}

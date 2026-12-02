@@ -1,0 +1,54 @@
+.em-feature-modal-backdrop {
+  background-color: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(2px);
+  z-index: 1055;
+  padding: 0.75rem;
+}
+
+.em-feature-modal-content {
+  border: 1px solid var(--em-border);
+  border-radius: 1rem;
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.16);
+  overflow: hidden;
+}
+
+.em-feature-modal-header {
+  padding: 1.25rem 1.35rem 0.9rem;
+  background: linear-gradient(180deg, #f8faff 0%, #ffffff 100%);
+  border-bottom: 1px solid #eef2f7;
+}
+
+.em-feature-modal-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 0.75rem;
+  background-color: var(--em-primary-soft);
+  color: var(--em-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.em-feature-modal-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--em-primary);
+}
+
+.em-feature-modal-desc {
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+.em-feature-modal-list-box {
+  background-color: var(--em-bg-subtle);
+  border: 1px solid var(--em-border);
+}
+
+.em-feature-modal-footer {
+  padding: 0.9rem 1.35rem;
+  background-color: #fbfcfe;
+}

@@ -1,0 +1,172 @@
+.em-course-hero {
+  background-color: var(--em-dark);
+  color: #ffffff;
+  padding: 3rem 0;
+}
+
+.em-hero-crumb-link {
+  color: #93c5fd;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.em-hero-crumb-link:hover {
+  text-decoration: underline;
+  color: #ffffff;
+}
+
+.em-details-cat-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #dbeafe;
+  background-color: rgba(37, 99, 235, 0.35);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+}
+
+.em-details-cat-badge:hover {
+  background-color: var(--em-primary);
+  color: #ffffff;
+}
+
+.em-details-level-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+}
+
+.em-details-highlight-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0f172a;
+  background-color: #fde68a;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+}
+
+.em-course-details-title {
+  font-weight: 800;
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.em-course-details-desc {
+  color: #cbd5e1;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  max-width: 720px;
+}
+
+.em-details-stars {
+  color: var(--em-amber);
+}
+
+.em-details-card {
+  border: 1px solid var(--em-border);
+  border-radius: var(--em-radius);
+  background-color: #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.em-details-list-text {
+  color: var(--em-text);
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+.em-curriculum-item {
+  border: 1px solid var(--em-border);
+  border-radius: 0.6rem;
+  overflow: hidden;
+}
+
+.em-curriculum-trigger {
+  background-color: var(--em-bg-subtle);
+  border: 0;
+  padding: 0.9rem 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.em-curriculum-trigger:hover {
+  background-color: #f1f5f9;
+}
+
+.em-curriculum-lessons {
+  background-color: #ffffff;
+  border-top: 1px solid var(--em-border);
+  padding: 0.5rem 1.1rem;
+}
+
+.em-curriculum-lesson {
+  color: var(--em-text);
+  font-size: 0.93rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.em-curriculum-lesson:last-child {
+  border-bottom: 0;
+}
+
+.em-enroll-sidebar-card {
+  border: 1px solid var(--em-border);
+  border-radius: var(--em-radius);
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+  position: sticky;
+  top: 92px;
+}
+
+.em-sidebar-thumb-wrap {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--em-bg-subtle);
+}
+
+.em-sidebar-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.em-sidebar-price {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--em-dark);
+}
+
+.em-sidebar-old-price {
+  font-size: 1.05rem;
+  color: var(--em-text-muted);
+  text-decoration: line-through;
+}
+
+.em-not-found-card {
+  max-width: 540px;
+  border: 1px solid var(--em-border);
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+}
+
+.em-not-found-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: #fef3c7;
+  color: #d97706;
+}
+
+@media (max-width: 991.98px) {
+  .em-enroll-sidebar-card {
+    position: static;
+  }
+}

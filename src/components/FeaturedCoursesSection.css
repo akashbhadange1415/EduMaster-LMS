@@ -1,0 +1,21 @@
+.em-courses-section {
+  background-color: var(--em-bg-subtle);
+  border-top: 1px solid var(--em-border);
+  border-bottom: 1px solid var(--em-border);
+}
+
+.em-view-all-btn {
+  background-color: var(--em-primary);
+  border-color: var(--em-primary);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.72rem 1.65rem;
+  border-radius: 0.55rem;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.em-view-all-btn:hover {
+  background-color: var(--em-primary-hover);
+  border-color: var(--em-primary-hover);
+  transform: translateY(-1px);
+}
