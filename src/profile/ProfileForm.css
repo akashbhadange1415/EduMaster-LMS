@@ -24,3 +24,8 @@
 .em-profile-photo-hint {
   font-size: 0.78rem;
 }
+
+.em-profile-upload-label:focus-within {
+  outline: 2px solid var(--em-primary);
+  outline-offset: 2px;
+}

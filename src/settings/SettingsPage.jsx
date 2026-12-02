@@ -87,7 +87,9 @@ function SettingsPage() {
               </div>
 
               <div className="col-lg-9">
-                {activeTab === 'account' && <AccountSettings />}
+                {activeTab === 'account' && (
+                  <AccountSettings key={currentUser?.email || 'account'} />
+                )}
                 {activeTab === 'notifications' && (
                   <NotificationSettings key={currentUser?.email || 'notif'} />
                 )}
