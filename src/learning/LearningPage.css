@@ -4,7 +4,7 @@
 
 .em-learn-toast {
   position: fixed;
-  bottom: 1.25rem;
+  bottom: 5.25rem;
   right: 1.25rem;
   max-width: 380px;
   z-index: 1060;
@@ -33,7 +33,7 @@
   .em-learn-toast {
     left: 1rem;
     right: 1rem;
-    bottom: 1rem;
+    bottom: 4.75rem;
     max-width: none;
   }
 }

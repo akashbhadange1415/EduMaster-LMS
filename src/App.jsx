@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom';
 import CertificateDetailsPage from './certificates/CertificateDetailsPage';
 import CertificatesPage from './certificates/CertificatesPage';
+import Chatbot from './chatbot/Chatbot';
 import { AuthProvider } from './context/AuthContext';
 import { LearningProvider } from './context/LearningContext';
 import DashboardPage from './dashboard/DashboardPage';
@@ -134,6 +135,7 @@ function App() {
           />
           <Route path="*" element={<HomePage />} />
         </Routes>
+        <Chatbot />
       </LearningProvider>
     </AuthProvider>
   );
